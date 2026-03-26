@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Screen Buffer</title>
+
+<style>
+
+body{
+margin:0;
+background:#f2f2f7;
+font-family:-apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+display:flex;
+justify-content:center;
+}
+
+/* container giống iPhone */
+
+.container{
+width:390px;
+padding:20px 16px;
+}
+
+/* title */
+
+.title{
+font-size:24px;
+font-weight:600;
+margin-bottom:4px;
+}
+
+.subtitle{
+font-size:13px;
+color:#8e8e93;
+margin-bottom:18px;
+}
+
+/* card */
+
+.card{
+background:#fff;
+border-radius:18px;
+padding:14px;
+box-shadow:0 4px 12px rgba(0,0,0,0.05);
+}
+
+/* input */
+
+.resolution{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:10px;
+margin-bottom:10px;
+}
+
+input{
+width:110px;
+height:40px;
+border-radius:12px;
+border:1px solid #e5e5ea;
+font-size:17px;
+text-align:center;
+outline:none;
+}
+
+input:focus{
+border-color:#007aff;
+}
+
+/* buttons */
+
+.actions{
+display:flex;
+gap:10px;
+}
+
+button{
+flex:1;
+height:40px;
+border-radius:12px;
+border:none;
+font-weight:500;
+font-size:15px;
+cursor:pointer;
+}
+
+.primary{
+background:#007aff;
+color:white;
+}
+
+.secondary{
+background:#e5e5ea;
+color:#000;
+}
+
+/* list */
+
+.list{
+margin-top:20px;
+}
+
+.item{
+background:#fff;
+border-radius:16px;
+padding:14px 16px;
+margin-bottom:10px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+transition:.2s;
+box-shadow:0 2px 6px rgba(0,0,0,0.04);
+}
+
+.item:active{
+transform:scale(.97);
+}
+
+/* active */
+
+.item.active{
+background:#007aff;
+color:white;
+}
+
+.item.active .result{
+color:#eaf3ff;
+}
+
+/* text */
+
+.label{
+font-size:16px;
+font-weight:500;
+}
+
+.result{
+font-size:13px;
+color:#8e8e93;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="title">SCREEN BUFFER BY HMN</div>
+<div class="subtitle">Resolution calculator</div>
+
+<div class="card">
+
+<div class="resolution">
+<input id="w" value="2560">
+<span>x</span>
+<input id="h" value="1440">
+</div>
+
+<div class="actions">
+<button class="primary" onclick="apply()">Apply</button>
+<button class="secondary" onclick="reset()">Reset</button>
+</div>
+
+</div>
+
+<div class="list">
+
+<div class="item" onclick="buff(2,this)">
+<div class="label">Buff Screen x2</div>
+<div class="result" id="r2"></div>
+</div>
+
+<div class="item" onclick="buff(3,this)">
+<div class="label">Buff Screen x3</div>
+<div class="result" id="r3"></div>
+</div>
+
+<div class="item" onclick="buff(4,this)">
+<div class="label">Buff Screen x4</div>
+<div class="result" id="r4"></div>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function buff(multi,el){
+
+let w=parseInt(document.getElementById("w").value);
+let h=parseInt(document.getElementById("h").value);
+
+let newW=w*multi;
+let newH=h*multi;
+
+document.getElementById("r"+multi).innerText=newW+" x "+newH;
+
+/* highlight */
+
+document.querySelectorAll(".item").forEach(i=>i.classList.remove("active"));
+el.classList.add("active");
+
+}
+
+function apply(){
+alert("Applied!");
+}
+
+function reset(){
+
+document.getElementById("w").value=2560;
+document.getElementById("h").value=1440;
+
+document.querySelectorAll(".result").forEach(r=>r.innerText="");
+document.querySelectorAll(".item").forEach(i=>i.classList.remove("active"));
+
+}
+
+</script>
+
+</body>
+</html>
